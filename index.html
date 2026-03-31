@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BitLearn — Matemática</title>
+
+  <!-- Fontes -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       HOME SCREEN
+       ========================================== -->
+  <div id="home" class="screen active">
+    <div class="stars" id="starsCanvas"></div>
+
+    <div class="home-content">
+      <div class="logo-area">
+        <span class="logo-icon" style="text-align: center;"><img src="logo-icone.png" alt=""></span>
+        <div class="logo-title">BitLearn<span>Game</span></div>
+        <div class="logo-subtitle">Matemática · Anos Finais</div>
+      </div>
+
+      <div class="home-badges">
+        <span class="badge green">✦ 6º ao 9º ano</span>
+        <span class="badge blue">♿ Acessível</span>
+        <span class="badge">🎮 Gamificado</span>
+      </div>
+
+      <button class="btn-primary" onclick="goTo('map')">COMEÇAR A JOGAR</button>
+      <button class="btn-secondary" onclick="goTo('map')">♿ Configurações de Acessibilidade</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAP SCREEN
+       ========================================== -->
+  <div id="map" class="screen">
+
+    <!-- Barra superior com stats -->
+    <div class="top-bar">
+      <div class="top-bar-title"> BitLearn</div>
+      <div class="stat-pill streak"><span class="icon">🔥</span><span id="streakVal">3</span></div>
+      <div class="stat-pill xp">    <span class="icon">⚡</span><span id="xpVal">120</span></div>
+      <div class="stat-pill lives"> <span class="icon">❤️</span><span id="livesMapVal">5</span></div>
+    </div>
+
+    <!-- Trilha de lições -->
+    <div class="map-section">
+      <div class="section-header">
+        <span class="section-icon">🔢</span>
+        <div>
+          <div>Unidade 1 — Números e Operações</div>
+          <div class="section-name">Matemática · 6º ao 9º Ano</div>
+        </div>
+      </div>
+
+      <!-- Nós injetados pelo script.js → renderMap() -->
+      <div class="lessons-trail" id="lessonsTrail"></div>
+    </div>
+
+    <!-- Botão flutuante de iniciar -->
+    <button class="start-btn-floating" id="startLessonBtn" onclick="startLesson()">
+      ▶ Iniciar Lição
+    </button>
+  </div>
+
+  <!-- ==========================================
+       LESSON SCREEN
+       ========================================== -->
+  <div id="lesson" class="screen">
+
+    <!-- Cabeçalho: fechar + barra de progresso + vidas -->
+    <div class="lesson-header">
+      <button class="btn-close" onclick="confirmClose()">✕</button>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+      </div>
+      <div class="lives-display" id="livesDisplay"></div>
+    </div>
+
+    <!-- Área da questão (injetada por script.js) -->
+    <div class="question-area" id="questionArea"></div>
+
+    <!-- Painel de feedback (correto / errado) -->
+    <div class="feedback-panel" id="feedbackPanel">
+      <div class="feedback-title" id="feedbackTitle"></div>
+      <div class="feedback-text"  id="feedbackText"></div>
+      <button class="btn-check next" id="nextBtn" onclick="nextQuestion()">CONTINUAR</button>
+    </div>
+
+    <!-- Botão Verificar -->
+    <div id="checkBtnWrap" style="padding: 16px 24px;">
+      <button class="btn-check ready" id="checkBtn" onclick="checkAnswer()" disabled>
+        VERIFICAR
+      </button>
+    </div>
+
+    <!-- Painel de Acessibilidade (♿) -->
+    <div class="accessibility-panel">
+      <div class="acc-menu" id="accMenu">
+        <div class="acc-menu-title">♿ Acessibilidade</div>
+
+        <div class="acc-option" onclick="toggleAcc('tts')">
+          <div>
+            <div class="acc-option-label">🔊 Leitura em Voz</div>
+            <div class="acc-option-sub">Text-to-Speech</div>
+          </div>
+          <div class="toggle-switch" id="tts-toggle"></div>
+        </div>
+
+        <div class="acc-option" onclick="toggleAcc('dyslexia')">
+          <div>
+            <div class="acc-option-label">📖 Fonte Dislexia</div>
+            <div class="acc-option-sub">OpenDyslexic</div>
+          </div>
+          <div class="toggle-switch" id="dyslexia-toggle"></div>
+        </div>
+
+        <div class="acc-option" onclick="toggleAcc('large')">
+          <div>
+            <div class="acc-option-label">🔠 Texto Grande</div>
+            <div class="acc-option-sub">Aumentar fonte</div>
+          </div>
+          <div class="toggle-switch" id="large-toggle"></div>
+        </div>
+
+        <div class="acc-option" onclick="toggleAcc('contrast')">
+          <div>
+            <div class="acc-option-label">🌗 Alto Contraste</div>
+            <div class="acc-option-sub">Modo TEA / visão</div>
+          </div>
+          <div class="toggle-switch" id="contrast-toggle"></div>
+        </div>
+
+        <div class="acc-option" onclick="toggleAcc('noanim')">
+          <div>
+            <div class="acc-option-label">🚫 Sem Animações</div>
+            <div class="acc-option-sub">Modo TDAH</div>
+          </div>
+          <div class="toggle-switch" id="noanim-toggle"></div>
+        </div>
+      </div>
+
+      <button class="acc-toggle" onclick="toggleAccMenu()" title="Acessibilidade">♿</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       COMPLETE SCREEN
+       ========================================== -->
+  <div id="complete" class="screen">
+    <div class="complete-content">
+      <span class="trophy">🏆</span>
+      <div class="complete-title">Incrível!</div>
+      <div class="complete-sub">Você completou a lição!</div>
+
+      <div class="stars-earned">
+        <span class="star-earned">⭐</span>
+        <span class="star-earned" id="star2">⭐</span>
+        <span class="star-earned" id="star3">⭐</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card xp">  <div class="val" id="xpEarned">+50</div>  <div class="lbl">XP ganho</div></div>
+        <div class="stat-card acc"> <div class="val" id="accPct">80%</div>     <div class="lbl">Acertos</div></div>
+        <div class="stat-card time"><div class="val" id="timeTaken">1:30</div> <div class="lbl">Tempo</div></div>
+      </div>
+
+      <button class="btn-primary" onclick="goTo('map')" style="margin-bottom: 12px">VER MAPA</button>
+      <button
+        class="btn-secondary"
+        style="color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.2)"
+        onclick="startLesson()"
+      >JOGAR NOVAMENTE</button>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
